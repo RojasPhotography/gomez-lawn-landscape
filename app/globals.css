@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green-dark: #1a3320;
+  --green-mid: #2d5a35;
+  --green-light: #3d7a46;
+  --gold: #c9a84c;
+  --gold-light: #e2c97a;
+  --cream: #f8f4ed;
+  --warm-white: #fdfaf5;
+  --text-dark: #111a13;
+  --text-body: #3a4a3d;
+  --text-muted: #7a8c7d;
+  --border: #dde8dd;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--warm-white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-primary {
+  background: var(--green-dark);
+  color: #fff;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--green-dark);
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-outline {
+  border: 2px solid rgba(255,255,255,0.55);
+  color: #fff;
+  transition: all 0.2s ease;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.9); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; animation: fadeUp 0.65s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.22s; }
+.delay-3 { animation-delay: 0.34s; }
+.delay-4 { animation-delay: 0.46s; }
+.delay-5 { animation-delay: 0.58s; }
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-bar {
+  width: 52px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
 }
